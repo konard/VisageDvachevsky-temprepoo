@@ -81,7 +81,10 @@ struct response {
         return *this;
     }
 
-    response& content_type(std::string_view ct) & { return header("Content-Type", ct); }
+    response& content_type(std::string_view ct) & {
+        set_header(http::field::content_type, ct);
+        return *this;
+    }
 
     // Fluent interface for building responses (rvalue overloads for chaining)
     response&& header(std::string_view name, std::string_view value) && {
@@ -101,7 +104,7 @@ struct response {
     }
 
     response&& content_type(std::string_view ct) && {
-        set_header("Content-Type", ct);
+        set_header(http::field::content_type, ct);
         return std::move(*this);
     }
 

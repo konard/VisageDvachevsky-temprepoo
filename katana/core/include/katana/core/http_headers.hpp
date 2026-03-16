@@ -168,7 +168,7 @@ inline std::string to_lower(std::string_view s) {
     std::string result;
     result.reserve(s.size());
     for (char c : s) {
-        result.push_back(static_cast<char>(std::tolower(static_cast<unsigned char>(c))));
+        result.push_back((c >= 'A' && c <= 'Z') ? static_cast<char>(c | 0x20) : c);
     }
     return result;
 }
@@ -178,10 +178,14 @@ struct ci_hash {
     using is_transparent = void; // Enable heterogeneous lookup
 
     [[nodiscard]] size_t operator()(std::string_view sv) const noexcept {
-        // FNV-1a hash algorithm with case folding
+        // FNV-1a hash algorithm with ASCII case folding.
+        // Uses bitwise OR 0x20 instead of std::tolower to avoid locale-aware
+        // glibc indirection (TLS + 4-level pointer chain per character).
+        // HTTP header names are always ASCII per RFC 7230 §3.2.
         size_t hash = 14695981039346656037ULL;
         for (char c : sv) {
-            hash ^= static_cast<size_t>(std::tolower(static_cast<unsigned char>(c)));
+            char lower = (c >= 'A' && c <= 'Z') ? static_cast<char>(c | 0x20) : c;
+            hash ^= static_cast<size_t>(static_cast<unsigned char>(lower));
             hash *= 1099511628211ULL;
         }
         return hash;
