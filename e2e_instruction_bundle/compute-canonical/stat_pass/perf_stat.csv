@@ -1,0 +1,12 @@
+# started on Mon Mar 16 15:13:14 2026
+
+39985611445,,task-clock,39985611445,100,00,3,CPUs utilized
+177193055899,,cycles,33314522711,83,00,4,GHz
+296038096287,,instructions,33313333125,83,00,1,insn per cycle
+80547934182,,branches,33326718967,83,00,2,G/sec
+1065564524,,branch-misses,33332426895,83,00,1,of all branches
+14129358544,,cache-references,33327969611,83,00,353,M/sec
+795204871,,cache-misses,33313085916,83,00,5,of all cache refs
+2049,,context-switches,39985611445,100,00,51,/sec
+266,,cpu-migrations,39985611445,100,00,6,/sec
+1130,,page-faults,39985611445,100,00,28,/sec

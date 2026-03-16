@@ -1,0 +1,34 @@
+[
+  {
+    "symbol": "tolower",
+    "overhead_pct": 7.07
+  },
+  {
+    "symbol": "0x00005637c6dfc89e",
+    "overhead_pct": 2.64
+  },
+  {
+    "symbol": "0x00005637c6e09376",
+    "overhead_pct": 1.85
+  },
+  {
+    "symbol": "0x00005637c6e0acbf",
+    "overhead_pct": 1.59
+  },
+  {
+    "symbol": "0x00005637c6e092e2",
+    "overhead_pct": 1.52
+  },
+  {
+    "symbol": "0x00005637c6e05433",
+    "overhead_pct": 1.08
+  },
+  {
+    "symbol": "0x00005637c6e0a2d1",
+    "overhead_pct": 1.06
+  },
+  {
+    "symbol": "0x00005637c6e092e0",
+    "overhead_pct": 0.96
+  }
+]

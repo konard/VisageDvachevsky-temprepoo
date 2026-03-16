@@ -1,0 +1,18 @@
+ Percent |	Source code & Disassembly of libc.so.6 for cycles:u (38233 samples, percent: local period)
+----------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3     Дизассемблирование раздела .text:
+         :
+         : 5     0000000000039270 <tolower@@GLIBC_2.2.5>:
+    4.44 :   39270:  movslq %edi,%rax
+    4.89 :   39273:  lea    0x80(%rax),%edx
+    0.18 :   39279:  cmp    $0x17f,%edx
+    0.35 :   3927f:  ja     3929a <tolower@@GLIBC_2.2.5+0x2a>
+    0.24 :   39281:  mov    0x1adce8(%rip),%rdx        # 1e6f70 <_IO_wfile_jumps@@GLIBC_2.2.5+0xd48>
+    0.92 :   39288:  mov    %fs:(%rdx),%rdx
+    4.69 :   3928c:  mov    (%rdx),%rdx
+    9.03 :   3928f:  mov    0x50(%rdx),%rdx
+   29.84 :   39293:  mov    0x200(%rdx,%rax,4),%eax
+   45.41 :   3929a:  ret

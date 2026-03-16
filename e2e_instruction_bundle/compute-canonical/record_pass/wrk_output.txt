@@ -1,0 +1,20 @@
+Running 10s test @ http://127.0.0.1:18081/
+  4 threads and 512 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     1.38ms  828.52us   9.20ms   68.27%
+    Req/Sec   578.56k    42.59k  753.03k    70.00%
+  Latency Distribution
+     50%    1.26ms
+     75%    1.84ms
+     90%    2.51ms
+     99%    4.01ms
+  23029340 requests in 10.10s, 2.06GB read
+Requests/sec: 2280601.44
+Transfer/sec:    208.80MB
+KATANA_PIPELINE_DEPTH: 10
+KATANA_LATENCY_P50_US: 1263.000
+KATANA_LATENCY_P95_US: 2844.000
+KATANA_LATENCY_P99_US: 4015.000
+KATANA_LATENCY_P999_US: 5533.000
+KATANA_LATENCY_MAX_US: 9204.000
+KATANA_ERRORS: 0

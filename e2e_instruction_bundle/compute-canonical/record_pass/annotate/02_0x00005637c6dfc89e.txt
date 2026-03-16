@@ -1,0 +1,2 @@
+Error:
+The profiling_results/e2e_instruction_perf_compute_20260316/compute-canonical/record_pass/perf.data data has no samples!

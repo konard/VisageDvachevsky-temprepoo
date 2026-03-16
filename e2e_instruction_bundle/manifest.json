@@ -1,0 +1,73 @@
+{
+  "results_dir": "profiling_results/e2e_instruction_perf_compute_20260316",
+  "build_dir": "build/bench-e2e",
+  "arguments": {
+    "scenario_ids": [
+      "compute-canonical"
+    ],
+    "bench_workers": 4,
+    "stat_events": "task-clock,cycles,instructions,branches,branch-misses,cache-references,cache-misses,context-switches,cpu-migrations,page-faults",
+    "sample_event": "cycles:u",
+    "sample_period": 200000,
+    "annotate_top": 8
+  },
+  "system": {
+    "git_sha": "1164aebfc537a19b1902cfc1a30db24ef55be993",
+    "uname": "Linux visage 6.16.8+kali-amd64 #1 SMP PREEMPT_DYNAMIC Kali 6.16.8-1kali1 (2025-09-24) x86_64 GNU/Linux",
+    "perf_version": "perf version 6.18.12",
+    "wrk_version": "wrk debian/4.1.0-4+b1 [epoll] Copyright (C) 2012 Will Glozer\nUsage: wrk <options> <url>                            \n  Options:                                            \n    -c, --connections <N>  Connections to keep open   \n    -d, --duration    <T>  Duration of test           \n    -t, --threads     <N>  Number of threads to use   \n                                                      \n    -s, --script      <S>  Load Lua script file       \n    -H, --header      <H>  Add header to request      \n        --latency          Print latency statistics   \n        --timeout     <T>  Socket/request timeout     \n    -v, --version          Print version details      \n                                                      \n  Numeric arguments may include a SI unit (1k, 1M, 1G)\n  Time arguments may include a time unit (2s, 2m, 2h)",
+    "captured_at_utc": "2026-03-16T12:13:12.597964+00:00"
+  },
+  "scenarios": {
+    "compute-canonical": {
+      "display_name": "Compute API Canonical Pipeline",
+      "server_binary": "build/bench-e2e/examples/codegen/compute_api/compute_api",
+      "stat_pass": {
+        "perf_stat_csv": "compute-canonical/stat_pass/perf_stat.csv",
+        "wrk_output": "compute-canonical/stat_pass/wrk_output.txt"
+      },
+      "record_pass": {
+        "perf_data": "compute-canonical/record_pass/perf.data",
+        "perf_report": "compute-canonical/record_pass/perf_report.txt",
+        "perf_script": "compute-canonical/record_pass/perf_script.txt",
+        "top_symbols": "compute-canonical/record_pass/top_symbols.json",
+        "annotate_dir": "compute-canonical/record_pass/annotate",
+        "wrk_output": "compute-canonical/record_pass/wrk_output.txt",
+        "top_symbols_entries": [
+          {
+            "symbol": "tolower",
+            "overhead_pct": 7.07
+          },
+          {
+            "symbol": "0x00005637c6dfc89e",
+            "overhead_pct": 2.64
+          },
+          {
+            "symbol": "0x00005637c6e09376",
+            "overhead_pct": 1.85
+          },
+          {
+            "symbol": "0x00005637c6e0acbf",
+            "overhead_pct": 1.59
+          },
+          {
+            "symbol": "0x00005637c6e092e2",
+            "overhead_pct": 1.52
+          },
+          {
+            "symbol": "0x00005637c6e05433",
+            "overhead_pct": 1.08
+          },
+          {
+            "symbol": "0x00005637c6e0a2d1",
+            "overhead_pct": 1.06
+          },
+          {
+            "symbol": "0x00005637c6e092e0",
+            "overhead_pct": 0.96
+          }
+        ]
+      }
+    }
+  }
+}
